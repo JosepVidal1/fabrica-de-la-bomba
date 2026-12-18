@@ -6,7 +6,7 @@ export function crearEscena() {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true; // NUEVO: activar las sombras
+  renderer.shadowMap.enabled = true; // activar las sombras
   document.body.appendChild(renderer.domElement);
 
   // 2. La escena: el contenedor de todo lo que se dibuja
@@ -18,16 +18,16 @@ export function crearEscena() {
   camara.position.set(0, 22, 18);
   camara.lookAt(0, 0, 0);
 
-  // 4. NUEVO · Luz de relleno: ilumina todo un poco para que nada quede negro
+  // 4. Luz de relleno: ilumina todo un poco para que nada quede negro
   escena.add(new THREE.HemisphereLight(0xbfd4ff, 0x40384a, 0.6));
 
-  // 5. NUEVO · El sol: rayos paralelos que dan volumen y sombras
+  // 5. El sol: rayos paralelos que dan volumen y sombras
   const sol = new THREE.DirectionalLight(0xffffff, 2.2);
   sol.position.set(6, 12, 4);
   sol.castShadow = true;
   escena.add(sol);
 
-  // 6. NUEVO · El suelo: un círculo de 28 m de diámetro, como la plataforma del folio
+  // 6. El suelo: un círculo de 28 m de diámetro, como la plataforma del folio
   const suelo = new THREE.Mesh(
     new THREE.CircleGeometry(14, 64),
     new THREE.MeshStandardMaterial({ color: 0x3a3f58 }),
@@ -36,10 +36,27 @@ export function crearEscena() {
   suelo.receiveShadow = true;
   escena.add(suelo);
 
-  // 7. NUEVO · La rejilla redonda: un anillo cada metro, para ver las distancias
+  // 7. La rejilla redonda: un anillo cada metro, para ver las distancias
   const rejilla = new THREE.PolarGridHelper(14, 8, 14, 64, 0x8890b0, 0x50566e);
   rejilla.position.y = 0.01; // un pelín por encima del suelo para que no parpadee
   escena.add(rejilla);
 
-  return { renderer, escena, camara };
+  // 8. NUEVO · El cubo amarillo: flota un poco para que se vea su sombra
+  const cubo = new THREE.Mesh(
+    new THREE.BoxGeometry(1.5, 1.5, 1.5), // ancho, alto y fondo, en metros
+    new THREE.MeshStandardMaterial({ color: 0xffb020, roughness: 0.5 }),
+  );
+  cubo.position.y = 1.5; // 1,5 m por encima del suelo
+  cubo.castShadow = true; // el cubo PROYECTA sombra sobre el suelo
+  escena.add(cubo);
+
+  // 9. NUEVO · Si cambia el tamaño de la ventana, la imagen no se deforma
+  window.addEventListener("resize", () => {
+    camara.aspect = window.innerWidth / window.innerHeight;
+    camara.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.render(escena, camara);
+  });
+
+  return { renderer, escena, camara, cubo };
 }
