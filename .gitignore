@@ -1,0 +1,15 @@
+# Librerías descargadas: se recuperan con npm install
+node_modules/
+
+# Versión final: se crea con npm run build
+dist/
+
+# Fotos de la herramienta de captura
+capturas/
+
+# Claves secretas: NUNCA a GitHub
+.env
+.env.*
+
+# Archivo basura del Mac
+.DS_Store

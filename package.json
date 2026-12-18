@@ -1,0 +1,21 @@
+{
+  "name": "proyecto3_fabrica_de_la_bomba",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build"
+  },
+  "keywords": [],
+  "author": "Josep Vidal Durà",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "type": "module"
+}
