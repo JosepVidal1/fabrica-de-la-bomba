@@ -14,7 +14,7 @@ crearCielo(escena); // el atardecer de fondo
 crearEscenario(escena); // la torre y las rampas
 crearCajas(escena); // las cajas de petardos
 cubo.position.y = 4.5; // el cubo sube encima de la torre, como un faro
-const contarImagen = crearPanel(); // el "pulsador" del panel
+const contarImagen = crearPanel(renderer); // el "pulsador" del panel
 
 iniciarBucle(
   PASO,
