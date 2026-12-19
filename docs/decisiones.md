@@ -9,7 +9,7 @@ Cada decisión del juego, con su porqué. La versión larga, con lo que descart�
 | 003 | Gana el último que queda | Lo divertido es que le explote a tu rival en la cara: piques y risas |
 | 004 | Gráficos sencillos | El profe pidió priorizar la jugabilidad |
 | 005 | OpenCode 2.5.1 | La herramienta del curso (ver 018) |
-| 006 | Sin modelos de pago | No quiero pagar nada extra. [ESCRIBE AQUÍ TU MOTIVO PARA NO CONECTAR CLAUDE CODE] |
+| 006 | Sin modelos de pago | No quiero pagar nada extra. Quiero escribir yo el código para aprender y poder explicar cada línea en la defensa, y no quiero que una IA pueda leer y cambiar los archivos de mi ordenador. |
 | 007 | Reglas con números (mecha 15–25 s, sin devolución 2 s…) | El azar da nervios; los 2 s evitan el ping-pong; todo se puede ajustar al probar |
 | 008 | Lanzar la bomba | Da rabia y piques, y todos pueden hacerlo: es justo |
 | 009 | Primero PC, después móvil | Más sencillo; con pocos controles, pasar al móvil será fácil |
