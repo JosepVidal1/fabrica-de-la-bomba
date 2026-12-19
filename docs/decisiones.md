@@ -1,0 +1,30 @@
+# Diario de decisiones
+
+Cada decisión del juego, con su porqué. La versión larga, con lo que descarté en cada una, está en mi documento de decisiones.
+
+| N.º | Decisión | Por qué |
+| --- | --- | --- |
+| 001 | Juego de pasarse una bomba | Reglas sencillas, muchas risas y se parece a Chispa (al revés): puedo seguir los tutoriales |
+| 002 | La bomba con prisa: +5 %/s, hasta 9 m/s | Mecánica de remontada: emoción al final, como las remontadas en el último segundo |
+| 003 | Gana el último que queda | Lo divertido es que le explote a tu rival en la cara: piques y risas |
+| 004 | Gráficos sencillos | El profe pidió priorizar la jugabilidad |
+| 005 | OpenCode 2.5.1 | La herramienta del curso (ver 018) |
+| 006 | Sin modelos de pago | No quiero pagar nada extra. Quiero escribir yo el código para aprender y poder explicar cada línea en la defensa, y no quiero que una IA pueda leer y cambiar los archivos de mi ordenador. |
+| 007 | Reglas con números (mecha 15–25 s, sin devolución 2 s…) | El azar da nervios; los 2 s evitan el ping-pong; todo se puede ajustar al probar |
+| 008 | Lanzar la bomba | Da rabia y piques, y todos pueden hacerlo: es justo |
+| 009 | Primero PC, después móvil | Más sencillo; con pocos controles, pasar al móvil será fácil |
+| 010 | De 2 a 10 jugadores | Más caos y más risas (pregunta abierta: quizá 8) |
+| 011 | Recompensas solo para lucirse | Todos empiezan igual: si unos ganan ventaja, los demás se frustran y no vuelven |
+| 012 | Los eliminados son fantasmas que empujan | Nadie se aburre esperando; la mecha se acorta con más de 6 jugadores |
+| 013 | PC, móvil y mando; consolas no | Publicar en consolas exige licencias de cada marca |
+| 014 | Lanzamiento: 8 m, curva de 0,6 s, ayuda leve | Se ve venir y se puede esquivar; si fallas, lo pagas |
+| 015 | Robot CC0 del tutorial y efectos baratos | Trae bailes gratis; impresionar sin bajar de 60 fps |
+| 016 | 3 acciones y cámara desde arriba | Fácil de aprender; ves a todos y ves llegar la bomba |
+| 017 | Escenario: la fábrica de fuegos artificiales | Torre, rampas y cajas dan sitios para huir; amarillo ayuda, rojo es peligro |
+| 018 | Lo programo yo; la IA (Claude) me guía | Quiero aprender y poder defender cada línea |
+| 019 | Vite + TypeScript estricto + Three.js | Las herramientas del curso; TypeScript avisa de errores antes de ejecutar |
+| 020 | Bucle con paso fijo de 1/60 s | El juego va igual en todos los PCs, imprescindible en multijugador |
+| 021 | Panel de fps y F3 | Medir antes de mejorar: 27 llamadas y 394 triángulos, muy dentro del presupuesto |
+| 022 | GitHub con gh, repositorio público | Sin contraseñas en la Terminal; instalador comprobado con su huella SHA-256 |
+| 023 | Cajas azules de 1,2 m en posiciones fijas | Se pueden saltar; neutrales (ni amarillo ni rojo); iguales para todos los jugadores |
+| 024 | Sombras a 1024 px | En mi Mac la fluidez es más importante que la nitidez |
