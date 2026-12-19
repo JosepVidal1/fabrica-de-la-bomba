@@ -1,0 +1,33 @@
+# Cada vez que algo entra en main, GitHub construye el juego y lo publica en GitHub Pages
+name: Publicar el juego
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # botón para publicarlo a mano desde la pestaña Actions
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7 # 1. descarga el código
+      - uses: actions/setup-node@v7 # 2. instala Node
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci # 3. instala las dependencias exactas del package-lock.json
+      - run: npm run build # 4. comprueba los tipos y genera dist/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5 # 5. sube la carpeta dist/
+        with:
+          path: dist
+      - id: despliegue
+        uses: actions/deploy-pages@v5 # 6. la publica en GitHub Pages
