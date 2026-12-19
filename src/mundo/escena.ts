@@ -9,9 +9,8 @@ export function crearEscena() {
   renderer.shadowMap.enabled = true; // activar las sombras
   document.body.appendChild(renderer.domElement);
 
-  // 2. La escena: el contenedor de todo lo que se dibuja
+  // 2. La escena: el contenedor de todo lo que se dibuja (el fondo lo pone cielo.ts)
   const escena = new THREE.Scene();
-  escena.background = new THREE.Color(0x3b2f5c); // violeta de atardecer
 
   // 3. La cámara: mira desde arriba e inclinada, como a un tablero
   const camara = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 200);
@@ -25,6 +24,12 @@ export function crearEscena() {
   const sol = new THREE.DirectionalLight(0xffffff, 2.2);
   sol.position.set(6, 12, 4);
   sol.castShadow = true;
+  // La "foto de sombras" del sol cubre toda la plataforma (28 m), no solo el centro
+  sol.shadow.camera.left = -16;
+  sol.shadow.camera.right = 16;
+  sol.shadow.camera.top = 16;
+  sol.shadow.camera.bottom = -16;
+  sol.shadow.mapSize.set(1024, 1024); // la nitidez de la sombra, en píxeles
   escena.add(sol);
 
   // 6. El suelo: un círculo de 28 m de diámetro, como la plataforma del folio
@@ -41,7 +46,7 @@ export function crearEscena() {
   rejilla.position.y = 0.01; // un pelín por encima del suelo para que no parpadee
   escena.add(rejilla);
 
-  // 8. NUEVO · El cubo amarillo: flota un poco para que se vea su sombra
+  // 8. El cubo amarillo: flota un poco para que se vea su sombra
   const cubo = new THREE.Mesh(
     new THREE.BoxGeometry(1.5, 1.5, 1.5), // ancho, alto y fondo, en metros
     new THREE.MeshStandardMaterial({ color: 0xffb020, roughness: 0.5 }),
@@ -50,7 +55,7 @@ export function crearEscena() {
   cubo.castShadow = true; // el cubo PROYECTA sombra sobre el suelo
   escena.add(cubo);
 
-  // 9. NUEVO · Si cambia el tamaño de la ventana, la imagen no se deforma
+  // 9. Si cambia el tamaño de la ventana, la imagen no se deforma
   window.addEventListener("resize", () => {
     camara.aspect = window.innerWidth / window.innerHeight;
     camara.updateProjectionMatrix();
