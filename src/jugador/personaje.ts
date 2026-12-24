@@ -14,7 +14,7 @@ export class Personaje {
   readonly cuerpo: THREE.Object3D;
   private mezclador: THREE.AnimationMixer;
 
-  constructor(modelo: GLTF) {
+  constructor(modelo: GLTF, color: THREE.ColorRepresentation) {
     this.cuerpo = SkeletonUtils.clone(modelo.scene); // copia con huesos propios
     this.mezclador = new THREE.AnimationMixer(this.cuerpo);
 
@@ -25,10 +25,14 @@ export class Personaje {
     this.cuerpo.scale.setScalar(ALTURA_ROBOT / alto);
     console.log("El robot medía", alto.toFixed(2), "m; ahora", ALTURA_ROBOT, "m");
 
-    // Que haga sombra y que no desaparezca al acercarse al borde
+    // Que haga sombra, que no desaparezca en el borde y que lleve SU color
     this.cuerpo.traverse((parte) => {
       parte.castShadow = true;
       parte.frustumCulled = false;
+      if (parte instanceof THREE.Mesh && parte.material.name === "Main") {
+        parte.material = parte.material.clone(); // copia: solo se pinta ESTE robot
+        parte.material.color.set(color);
+      }
     });
 
     const reposo = THREE.AnimationClip.findByName(modelo.animations, "Idle");

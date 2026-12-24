@@ -9,6 +9,7 @@ import { cargarModelo, Personaje } from "./jugador/personaje";
 
 const PASO = 1 / 60; // la lógica avanza 60 veces por segundo
 const VELOCIDAD_GIRO = 1.2; // radianes por segundo: una vuelta cada 5 s, más o menos
+const COLOR_JUGADOR = "#2ec4b6"; // turquesa: no se confunde con el rojo del peligro
 
 const { renderer, escena, camara, cubo } = crearEscena();
 crearCielo(escena);
@@ -18,7 +19,7 @@ cubo.position.y = 4.5; // el cubo sube encima de la torre, como un faro
 const contarImagen = crearPanel(renderer);
 
 // El robot: esperamos a que el modelo termine de cargar
-const robot = new Personaje(await cargarModelo());
+const robot = new Personaje(await cargarModelo(), COLOR_JUGADOR);
 robot.cuerpo.position.set(0, 0, 6); // delante de la torre
 escena.add(robot.cuerpo);
 
