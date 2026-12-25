@@ -4,6 +4,7 @@ import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 
 const ALTURA_ROBOT = 1.7; // metros, como una persona
+const FUNDIDO = 0.25; // segundos que tarda una animación en dar paso a otra
 
 // Carga el modelo UNA vez; cada robot hará su propia copia
 export function cargarModelo(): Promise<GLTF> {
@@ -13,6 +14,8 @@ export function cargarModelo(): Promise<GLTF> {
 export class Personaje {
   readonly cuerpo: THREE.Object3D;
   private mezclador: THREE.AnimationMixer;
+  private acciones = new Map<string, THREE.AnimationAction>(); // nombre → animación
+  private actual: THREE.AnimationAction; // la que suena ahora
 
   constructor(modelo: GLTF, color: THREE.ColorRepresentation) {
     this.cuerpo = SkeletonUtils.clone(modelo.scene); // copia con huesos propios
@@ -35,9 +38,39 @@ export class Personaje {
       }
     });
 
-    const reposo = THREE.AnimationClip.findByName(modelo.animations, "Idle");
-    if (!reposo) throw new Error("El robot no trae la animación Idle");
-    this.mezclador.clipAction(reposo).play();
+    // Preparar las 14 animaciones; el salto suena una vez y se queda al final
+    for (const clip of modelo.animations) {
+      this.acciones.set(clip.name, this.mezclador.clipAction(clip));
+    }
+    const salto = this.accion("Jump");
+    salto.setLoop(THREE.LoopOnce, 1);
+    salto.clampWhenFinished = true;
+
+    this.actual = this.accion("Idle");
+    this.actual.play();
+  }
+
+  // Busca una animación por su nombre (y avisa si no existe)
+  private accion(nombre: string): THREE.AnimationAction {
+    const accion = this.acciones.get(nombre);
+    if (!accion) throw new Error(`El robot no trae la animación ${nombre}`);
+    return accion;
+  }
+
+  // La animación la decide el ESTADO (rapidez y suelo), no las teclas
+  animar(rapidez: number, enSuelo: boolean): void {
+    let nombre = "Idle";
+    if (!enSuelo) nombre = "Jump";
+    else if (rapidez > 3) nombre = "Running";
+    else if (rapidez > 0.3) nombre = "Walking";
+
+    const siguiente = this.accion(nombre);
+    if (siguiente === this.actual) return; // ya está sonando
+
+    // Fundido: una se apaga mientras la otra se enciende
+    this.actual.fadeOut(FUNDIDO);
+    siguiente.reset().setEffectiveWeight(1).fadeIn(FUNDIDO).play();
+    this.actual = siguiente;
   }
 
   // Avanza la animación el tiempo que ha pasado

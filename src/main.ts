@@ -33,6 +33,8 @@ iniciarBucle(
     cubo.rotation.y += VELOCIDAD_GIRO * dt;
     cubo.rotation.x += VELOCIDAD_GIRO * 0.5 * dt;
     control.paso(leerEntrada(), dt); // el jugador decide, el motor mueve
+    const rapidez = Math.hypot(control.velocidad.x, control.velocidad.z);
+    robot.animar(rapidez, control.enSuelo); // la animación sale del estado
     robot.actualizar(dt);
   },
   // El dibujo: pintar lo que hay ahora mismo
