@@ -8,6 +8,7 @@ import { crearPanel } from "./ui/panel";
 import { cargarModelo, Personaje } from "./jugador/personaje";
 import { leerEntrada } from "./nucleo/entrada";
 import { Control } from "./jugador/control";
+import { CamaraSeguimiento } from "./mundo/camara";
 
 const PASO = 1 / 60; // la lógica avanza 60 veces por segundo
 const VELOCIDAD_GIRO = 1.2; // radianes por segundo: una vuelta cada 5 s, más o menos
@@ -25,6 +26,7 @@ const robot = new Personaje(await cargarModelo(), COLOR_JUGADOR);
 robot.cuerpo.position.set(0, 0, 6); // delante de la torre
 escena.add(robot.cuerpo);
 const control = new Control(robot.cuerpo); // el motor que lo mueve
+const seguimiento = new CamaraSeguimiento(camara, robot.cuerpo); // la cámara A
 
 iniciarBucle(
   PASO,
@@ -36,6 +38,7 @@ iniciarBucle(
     const rapidez = Math.hypot(control.velocidad.x, control.velocidad.z);
     robot.animar(rapidez, control.enSuelo); // la animación sale del estado
     robot.actualizar(dt);
+    seguimiento.seguir(robot.cuerpo, dt); // la cámara va detrás, con retardo
   },
   // El dibujo: pintar lo que hay ahora mismo
   () => {
