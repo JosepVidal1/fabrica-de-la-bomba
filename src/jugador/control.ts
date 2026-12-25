@@ -1,12 +1,7 @@
 // El motor del robot: lo mueve sobre un suelo imaginario (las físicas llegan en la sesión 4)
 import * as THREE from "three";
 import type { Entrada } from "../nucleo/entrada";
-
-const VELOCIDAD = 6; // m/s: la velocidad normal del diseño
-const ACELERACION = 40; // m/s²: llega a tope en 0,15 s (un instante, no hielo)
-const RAPIDEZ_GIRO = 12; // cuanto mayor, antes se gira hacia donde va
-const GRAVEDAD = 20; // m/s²: el doble que la real, para que el salto no flote
-const ALTURA_SALTO = 1.5; // metros, como dice el diseño
+import { ACELERACION, ALTURA_SALTO, GRAVEDAD, RAPIDEZ_GIRO, VELOCIDAD } from "../config";
 
 export class Control {
   readonly velocidad = new THREE.Vector3(); // hacia dónde va y cuánto corre
