@@ -7,6 +7,7 @@ import { iniciarBucle } from "./nucleo/bucle";
 import { crearPanel } from "./ui/panel";
 import { cargarModelo, Personaje } from "./jugador/personaje";
 import { leerEntrada } from "./nucleo/entrada";
+import { Control } from "./jugador/control";
 
 const PASO = 1 / 60; // la lógica avanza 60 veces por segundo
 const VELOCIDAD_GIRO = 1.2; // radianes por segundo: una vuelta cada 5 s, más o menos
@@ -23,6 +24,7 @@ const contarImagen = crearPanel(renderer);
 const robot = new Personaje(await cargarModelo(), COLOR_JUGADOR);
 robot.cuerpo.position.set(0, 0, 6); // delante de la torre
 escena.add(robot.cuerpo);
+const control = new Control(robot.cuerpo); // el motor que lo mueve
 
 iniciarBucle(
   PASO,
@@ -30,13 +32,8 @@ iniciarBucle(
   (dt) => {
     cubo.rotation.y += VELOCIDAD_GIRO * dt;
     cubo.rotation.x += VELOCIDAD_GIRO * 0.5 * dt;
+    control.paso(leerEntrada(), dt); // el jugador decide, el motor mueve
     robot.actualizar(dt);
-
-    // Prueba de la entrada (se quitará en el paso del movimiento)
-    const entrada = leerEntrada();
-    if (entrada.x !== 0 || entrada.z !== 0) console.log("Mover:", entrada.x, entrada.z);
-    if (entrada.saltar) console.log("¡Saltar!");
-    if (entrada.accion) console.log("¡Acción!");
   },
   // El dibujo: pintar lo que hay ahora mismo
   () => {
