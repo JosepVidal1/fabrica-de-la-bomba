@@ -38,7 +38,7 @@ iniciarBucle(
     const rapidez = Math.hypot(control.velocidad.x, control.velocidad.z);
     robot.animar(rapidez, control.enSuelo); // la animación sale del estado
     robot.actualizar(dt);
-    seguimiento.seguir(robot.cuerpo, dt); // la cámara va detrás, con retardo
+    seguimiento.seguir(robot.cuerpo, control.velocidad, dt); // la cámara va detrás, con retardo
   },
   // El dibujo: pintar lo que hay ahora mismo
   () => {
