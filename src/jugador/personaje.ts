@@ -2,9 +2,7 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
-
-const ALTURA_ROBOT = 1.7; // metros, como una persona
-const FUNDIDO = 0.25; // segundos que tarda una animación en dar paso a otra
+import { ALTURA_ROBOT, FUNDIDO, RAPIDEZ_ANDAR, RAPIDEZ_CORRER } from "../config";
 
 // Carga el modelo UNA vez; cada robot hará su propia copia
 export function cargarModelo(): Promise<GLTF> {
@@ -61,8 +59,8 @@ export class Personaje {
   animar(rapidez: number, enSuelo: boolean): void {
     let nombre = "Idle";
     if (!enSuelo) nombre = "Jump";
-    else if (rapidez > 3) nombre = "Running";
-    else if (rapidez > 0.3) nombre = "Walking";
+    else if (rapidez > RAPIDEZ_CORRER) nombre = "Running";
+    else if (rapidez > RAPIDEZ_ANDAR) nombre = "Walking";
 
     const siguiente = this.accion(nombre);
     if (siguiente === this.actual) return; // ya está sonando

@@ -9,10 +9,10 @@ import { cargarModelo, Personaje } from "./jugador/personaje";
 import { leerEntrada } from "./nucleo/entrada";
 import { Control } from "./jugador/control";
 import { CamaraSeguimiento } from "./mundo/camara";
+import { COLOR_JUGADOR } from "./config";
 
 const PASO = 1 / 60; // la lógica avanza 60 veces por segundo
 const VELOCIDAD_GIRO = 1.2; // radianes por segundo: una vuelta cada 5 s, más o menos
-const COLOR_JUGADOR = "#2ec4b6"; // turquesa: no se confunde con el rojo del peligro
 
 const { renderer, escena, camara, cubo } = crearEscena();
 crearCielo(escena);
