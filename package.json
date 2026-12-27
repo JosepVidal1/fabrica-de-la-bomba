@@ -3,19 +3,22 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build"
+    "build": "tsc && vite build",
+    "pruebas": "vitest run"
   },
   "keywords": [],
   "author": "Josep Vidal Durà",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "type": "module"
 }
