@@ -16,6 +16,7 @@ import { Jugador } from "./jugador/jugador";
 import { pensarBot } from "./jugador/bot";
 import { Partida } from "./reglas/partida";
 import { Bomba } from "./jugador/bomba";
+import { Marcador } from "./ui/marcador";
 
 const PASO = 1 / 60; // la lógica avanza 60 veces por segundo
 
@@ -38,6 +39,7 @@ const jugadores = [
   new Jugador("Pólvora", "#8ac926", new THREE.Vector3(-5.5, 0, -3), modelo, escena, mundo),
 ];
 const partida = new Partida(jugadores.map((j) => j.nombre));
+const marcador = new Marcador(jugadores); // cada Jugador ya tiene nombre y color
 const seguimiento = new CamaraSeguimiento(camara, tu.personaje.cuerpo); // la cámara A
 
 iniciarBucle(
@@ -82,13 +84,13 @@ iniciarBucle(
       }
     }
 
-    // 4. Las reglas avanzan; si alguien explota, cae al suelo
+    // 4. Las reglas avanzan; si alguien explota, cae al suelo y el marcador lo cuenta
     const eliminado = partida.avanzar(dt);
     if (eliminado) {
       jugadores.find((j) => j.nombre === eliminado)?.explotar();
-      console.log("💥", eliminado, "ha explotado");
-      if (partida.ganador) console.log("🏆 Gana", partida.ganador);
+      marcador.explotado(eliminado);
     }
+    marcador.actualizar(partida);
 
     // 5. La bomba: sobre la cabeza de quien la lleva, o volando. Si cae sin dar a nadie, vuelve
     const lleva = jugadores.find((j) => j.nombre === partida.portador);
