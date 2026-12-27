@@ -34,3 +34,13 @@ Cada decisión del juego, con su porqué. La versión larga, con lo que descart�
 | 028 | Mi robot es turquesa | El rojo es peligro y el amarillo ayuda; el turquesa destaca sobre el suelo oscuro y el cielo naranja |
 | 029 | La animación la decide el estado (velocidad y suelo), no las teclas | Los rivales del ordenador y los robots de otros jugadores no pulsan teclas en mi Mac, pero sí tienen velocidad: la misma regla sirve para todos |
 | 030 | Todos los números de cómo se siente el juego, en src/config.ts | Para ajustar el robot o la cámara se cambia un número, sin buscarlo por el código |
+| 031 | Rapier para las físicas y Vitest para las pruebas | Lo usa el curso. Choques, rampas y caídas salen sólidos sin programarlos a mano, y las reglas se comprueban solas en milisegundos |
+| 032 | Lo que choca se marca con `userData.colision` y se junta en un collider de triángulos | Lo que se ve no es lo que choca. Una pieza nueva choca solo con ponerle la etiqueta |
+| 033 | El robot es una cápsula con el controlador de personaje de Rapier, con `impulso` separado de `velocidad` | Con una sola variable, en la rampa el robot se frenaba cada paso un poco más hasta ir a 0,5 m/s |
+| 034 | Si caes por el borde, reapareces encima de la torre | Es lo más sencillo para el hito 1. El diseño dice "al centro en 2 s": se puede ajustar más adelante |
+| 035 | Los trampolines no chocan: detectan si los pisas y te lanzan a 6 m | Si chocaran, te pararías encima en vez de salir volando |
+| 036 | Las reglas van en `src/reglas/partida.ts`, sin Three.js, y el azar entra desde fuera | Así se prueban sin abrir el juego, con un "dado trucado" que siempre da lo mismo |
+| 037 | Los bots devuelven una `Entrada`, como un mando invisible | `Control` mueve igual a una persona que a un bot: no hace falta otro código |
+| 038 | Lanzar: 8 m en curva en 0,6 s; le da a quien atraviesa por su "columna"; si falla, vuelve | Es la regla del diseño. La curva es una parábola: 0 al salir, máxima a la mitad y 0 al caer |
+| 039 | El marcador es HTML encima del juego y no enseña los segundos que quedan | La tensión es no saberlo: solo avisa el parpadeo rojo, cada vez más rápido |
+| 040 | Los bugs encontrados jugando se apuntan como issues (#12) para arreglarlos después | Así no se olvidan y no se mezclan con lo que estoy haciendo |

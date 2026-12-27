@@ -1,44 +1,103 @@
 // El fichero principal no hace nada por sí mismo: solo conecta las piezas
+import * as THREE from "three";
 import { crearEscena } from "./mundo/escena";
 import { crearCielo } from "./mundo/cielo";
 import { crearEscenario } from "./mundo/escenario";
 import { crearCajas } from "./mundo/cajas";
 import { iniciarBucle } from "./nucleo/bucle";
 import { crearPanel } from "./ui/panel";
-import { cargarModelo, Personaje } from "./jugador/personaje";
+import { cargarModelo } from "./jugador/personaje";
 import { leerEntrada } from "./nucleo/entrada";
-import { Control } from "./jugador/control";
 import { CamaraSeguimiento } from "./mundo/camara";
-import { COLOR_JUGADOR } from "./config";
+import { ALTURA_TRAMPOLIN, COLOR_JUGADOR, DISTANCIA_PASE, RADIO_ATRAPAR } from "./config";
+import { crearMundoFisico } from "./fisica/mundo";
+import { crearTrampolines } from "./mundo/trampolin";
+import { Jugador } from "./jugador/jugador";
+import { pensarBot } from "./jugador/bot";
+import { Partida } from "./reglas/partida";
+import { Bomba } from "./jugador/bomba";
+import { Marcador } from "./ui/marcador";
 
 const PASO = 1 / 60; // la lógica avanza 60 veces por segundo
-const VELOCIDAD_GIRO = 1.2; // radianes por segundo: una vuelta cada 5 s, más o menos
 
-const { renderer, escena, camara, cubo } = crearEscena();
+const { renderer, escena, camara } = crearEscena();
 crearCielo(escena);
 crearEscenario(escena); // la torre y las rampas
 crearCajas(escena); // las cajas de petardos
-cubo.position.y = 4.5; // el cubo sube encima de la torre, como un faro
+const trampolines = crearTrampolines(escena); // los 2 amarillos: no chocan, te lanzan
+const bomba = new Bomba(escena); // 💣
 const contarImagen = crearPanel(renderer);
+const mundo = await crearMundoFisico(escena); // lo que choca: suelo, torre, rampas y cajas
 
-// El robot: esperamos a que el modelo termine de cargar
-const robot = new Personaje(await cargarModelo(), COLOR_JUGADOR);
-robot.cuerpo.position.set(0, 0, 6); // delante de la torre
-escena.add(robot.cuerpo);
-const control = new Control(robot.cuerpo); // el motor que lo mueve
-const seguimiento = new CamaraSeguimiento(camara, robot.cuerpo); // la cámara A
+// Los 4 jugadores: tú y 3 rivales del ordenador, cada uno con su color
+const modelo = await cargarModelo();
+const tu = new Jugador("Tú", COLOR_JUGADOR, new THREE.Vector3(0, 0, 6), modelo, escena, mundo);
+const jugadores = [
+  tu,
+  new Jugador("Chispas", "#9b5de5", new THREE.Vector3(0, 0, -6), modelo, escena, mundo),
+  new Jugador("Mecha", "#f15bb5", new THREE.Vector3(5.5, 0, -3), modelo, escena, mundo),
+  new Jugador("Pólvora", "#8ac926", new THREE.Vector3(-5.5, 0, -3), modelo, escena, mundo),
+];
+const partida = new Partida(jugadores.map((j) => j.nombre));
+const marcador = new Marcador(jugadores); // cada Jugador ya tiene nombre y color
+const seguimiento = new CamaraSeguimiento(camara, tu.personaje.cuerpo); // la cámara A
 
 iniciarBucle(
   PASO,
   // La lógica: mover las cosas UN paso
   (dt) => {
-    cubo.rotation.y += VELOCIDAD_GIRO * dt;
-    cubo.rotation.x += VELOCIDAD_GIRO * 0.5 * dt;
-    control.paso(leerEntrada(), dt); // el jugador decide, el motor mueve
-    const rapidez = Math.hypot(control.velocidad.x, control.velocidad.z);
-    robot.animar(rapidez, control.enSuelo); // la animación sale del estado
-    robot.actualizar(dt);
-    seguimiento.seguir(robot.cuerpo, control.velocidad, dt); // la cámara va detrás, con retardo
+    // 1. Cada uno decide y se mueve; el de la bomba, con prisa… y si pulsa acción, ¡la lanza!
+    for (const j of jugadores) {
+      const entrada = j === tu ? leerEntrada() : pensarBot(j, jugadores, partida);
+      j.paso(entrada, dt, partida.velocidad(j.nombre));
+      if (entrada.accion && j.vivo && j.nombre === partida.portador && !bomba.volando) {
+        bomba.lanzar(j.posicion, j.mirando);
+        j.personaje.gesto("Punch", 0.4); // el gesto de lanzar
+      }
+    }
+    mundo.step(); // la física avanza un paso
+
+    // 2. Trampolines: a cualquiera que los pise
+    for (const trampolin of trampolines) {
+      for (const j of jugadores) {
+        if (j.vivo && j.control.enSuelo && trampolin.pisado(j.posicion)) {
+          j.control.lanzar(ALTURA_TRAMPOLIN); // ¡boing!
+          trampolin.botar();
+        }
+      }
+      trampolin.actualizar(dt);
+    }
+
+    // 3. Pases: tocando (si la bomba no vuela) o si la bomba en el aire le da a alguien
+    const portador = jugadores.find((j) => j.nombre === partida.portador);
+    for (const otro of jugadores) {
+      if (!portador || otro === portador) continue;
+      if (!bomba.volando && portador.posicion.distanceTo(otro.posicion) < DISTANCIA_PASE) {
+        partida.pasar(portador.nombre, otro.nombre); // las reglas deciden si vale
+      }
+      // ¿La bomba atraviesa su "columna"? Cerca de lado, y entre sus pies y un poco más arriba de la cabeza
+      const b = bomba.posicion, o = otro.posicion;
+      const deLado = Math.hypot(b.x - o.x, b.z - o.z);
+      const aSuAltura = b.y > o.y && b.y < o.y + 2.3;
+      if (bomba.volando && deLado < RADIO_ATRAPAR && aSuAltura) {
+        if (partida.pasar(portador.nombre, otro.nombre)) bomba.parar(); // ¡le ha dado!
+      }
+    }
+
+    // 4. Las reglas avanzan; si alguien explota, cae al suelo y el marcador lo cuenta
+    const eliminado = partida.avanzar(dt);
+    if (eliminado) {
+      jugadores.find((j) => j.nombre === eliminado)?.explotar();
+      marcador.explotado(eliminado);
+    }
+    marcador.actualizar(partida);
+
+    // 5. La bomba: sobre la cabeza de quien la lleva, o volando. Si cae sin dar a nadie, vuelve
+    const lleva = jugadores.find((j) => j.nombre === partida.portador);
+    if (!lleva) bomba.parar(); // explotó en el aire: se acaba el vuelo
+    bomba.actualizar(dt, lleva?.posicion ?? null, partida.mecha);
+
+    seguimiento.seguir(tu.personaje.cuerpo, tu.control.velocidad, dt); // la cámara va detrás, con retardo
   },
   // El dibujo: pintar lo que hay ahora mismo
   () => {

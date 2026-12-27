@@ -17,6 +17,7 @@ export function crearCajas(escena: THREE.Scene): void {
     caja.rotation.y = angulo; // cada una un poco girada: parece más natural
     caja.castShadow = true;
     caja.receiveShadow = true;
+    caja.userData.colision = true; // choca: para esconderse o saltarla
     escena.add(caja);
   }
 }
