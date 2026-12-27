@@ -32,3 +32,15 @@ export const PUNTO_REAPARICION = new Vector3(0, 6, 0); // encima de la torre: ca
 // ── Los trampolines ──────────────────────────────────────
 export const ALTURA_TRAMPOLIN = 6; // m: lo alto que te lanza (el salto normal es 1,5)
 export const RADIO_TRAMPOLIN = 1; // m: lo ancho de la plataforma amarilla
+
+// ── Las reglas de la bomba (docs/diseno.md) ──────────────
+export const CUENTA_ATRAS = 3; // s: "3, 2, 1…" antes de empezar
+export const PAUSA_EXPLOSION = 3; // s: respiro después de cada explosión
+export const MECHA_MINIMA = 15; // s: lo mínimo que tarda en explotar
+export const MECHA_MAXIMA = 25; // s: lo máximo
+export const MUCHOS_JUGADORES = 6; // si hay MÁS de 6, la mecha es más corta…
+export const MECHA_MINIMA_MUCHOS = 10; // …entre 10…
+export const MECHA_MAXIMA_MUCHOS = 18; // …y 18 s
+export const SIN_DEVOLVER = 2; // s: no puedes devolverla a quien te la pasó
+export const PRISA = 0.05; // con la bomba, +5 % de velocidad cada segundo…
+export const VELOCIDAD_MAXIMA = 9; // …hasta 9 m/s
