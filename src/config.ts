@@ -28,3 +28,7 @@ export const ALTURA_ESCALON = 0.35; // m: sube solo escalones más bajos que est
 export const PENDIENTE_MAXIMA = 45; // grados: las rampas (25°) se suben; una pared, no
 export const ALTURA_CAIDA = -12; // m: si cae por debajo, vuelve a aparecer
 export const PUNTO_REAPARICION = new Vector3(0, 6, 0); // encima de la torre: cae sobre ella
+
+// ── Los trampolines ──────────────────────────────────────
+export const ALTURA_TRAMPOLIN = 6; // m: lo alto que te lanza (el salto normal es 1,5)
+export const RADIO_TRAMPOLIN = 1; // m: lo ancho de la plataforma amarilla
