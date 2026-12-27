@@ -49,3 +49,9 @@ export const VELOCIDAD_MAXIMA = 9; // …hasta 9 m/s
 export const DISTANCIA_PASE = 1.2; // m: a menos de esto, tocas a otro y le pasas la bomba
 export const DISTANCIA_PELIGRO = 8; // m: un bot huye si el de la bomba está más cerca que esto
 export const RADIO_SEGURO = 10.5; // m: más allá, el bot vuelve hacia el centro para no caerse
+
+// ── La bomba y el lanzamiento ────────────────────────────
+export const DISTANCIA_LANZAMIENTO = 8; // m: hasta dónde llega
+export const DURACION_LANZAMIENTO = 0.6; // s: lo que tarda en el aire
+export const ALTURA_LANZAMIENTO = 1.5; // m: lo alta que es la curva (más, y pasaría por encima de las cabezas)
+export const RADIO_ATRAPAR = 0.8; // m: si la bomba pasa así de cerca de alguien (de lado), le da
