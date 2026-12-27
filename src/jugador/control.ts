@@ -33,6 +33,12 @@ export class Control {
     this.controlador.setMaxSlopeClimbAngle(THREE.MathUtils.degToRad(PENDIENTE_MAXIMA));
   }
 
+  // Un empujón hacia arriba desde fuera (un trampolín): lo justo para subir "altura" metros
+  lanzar(altura: number): void {
+    this.impulso.y = Math.sqrt(2 * GRAVEDAD * altura);
+    this.enSuelo = false;
+  }
+
   paso(entrada: Entrada, dt: number): void {
     // 1. Lo que quiere: en diagonal NO corre más (largo máximo 1)
     const deseada = new THREE.Vector3(entrada.x, 0, entrada.z);
