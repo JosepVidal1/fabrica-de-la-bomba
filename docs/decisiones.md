@@ -28,3 +28,9 @@ Cada decisión del juego, con su porqué. La versión larga, con lo que descart�
 | 022 | GitHub con gh, repositorio público | Sin contraseñas en la Terminal; instalador comprobado con su huella SHA-256 |
 | 023 | Cajas azules de 1,2 m en posiciones fijas | Se pueden saltar; neutrales (ni amarillo ni rojo); iguales para todos los jugadores |
 | 024 | Sombras a 1024 px | En mi Mac la fluidez es más importante que la nitidez |
+| 025 | Robot RobotExpressive con licencia CC0 | Gratis no siempre es libre: con CC0 lo puedo subir, cambiar y repartir sin pedir permiso. Trae 14 animaciones, entre ellas Death, Dance y Punch, que encajan con la bomba. Está en CREDITOS.md |
+| 026 | Cámara A: desde arriba, inclinada, sigue al robot con retardo y sin ratón | Como decía el diseño: se ve a todos y quién lleva la bomba, y es más fácil apuntar los lanzamientos |
+| 027 | La cámara mira hacia donde vas, con el adelanto suavizado | Deja más espacio delante para ver lo que viene. Al probarlo noté un tirón brusco al dar la vuelta, y suavizar el adelanto lo dejó en la mitad |
+| 028 | Mi robot es turquesa | El rojo es peligro y el amarillo ayuda; el turquesa destaca sobre el suelo oscuro y el cielo naranja |
+| 029 | La animación la decide el estado (velocidad y suelo), no las teclas | Los rivales del ordenador y los robots de otros jugadores no pulsan teclas en mi Mac, pero sí tienen velocidad: la misma regla sirve para todos |
+| 030 | Todos los números de cómo se siente el juego, en src/config.ts | Para ajustar el robot o la cámara se cambia un número, sin buscarlo por el código |
