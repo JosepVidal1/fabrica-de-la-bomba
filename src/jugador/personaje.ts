@@ -15,6 +15,7 @@ export class Personaje {
   private acciones = new Map<string, THREE.AnimationAction>(); // nombre → animación
   private actual: THREE.AnimationAction; // la que suena ahora
   private muerto = false; // si ha explotado, ya no cambia de animación
+  private ocupado = 0; // s que quedan de una animación especial (lanzar): mientras, no se cambia
 
   constructor(modelo: GLTF, color: THREE.ColorRepresentation) {
     this.cuerpo = SkeletonUtils.clone(modelo.scene); // copia con huesos propios
@@ -58,7 +59,7 @@ export class Personaje {
 
   // La animación la decide el ESTADO (rapidez y suelo), no las teclas
   animar(rapidez: number, enSuelo: boolean): void {
-    if (this.muerto) return;
+    if (this.muerto || this.ocupado > 0) return;
     let nombre = "Idle";
     if (!enSuelo) nombre = "Jump";
     else if (rapidez > RAPIDEZ_CORRER) nombre = "Running";
@@ -71,6 +72,16 @@ export class Personaje {
     this.actual.fadeOut(FUNDIDO);
     siguiente.reset().setEffectiveWeight(1).fadeIn(FUNDIDO).play();
     this.actual = siguiente;
+  }
+
+  // Una animación especial que se ve entera aunque se mueva (por ejemplo, "Punch" al lanzar)
+  gesto(nombre: string, segundos: number): void {
+    if (this.muerto) return;
+    const gesto = this.accion(nombre);
+    this.actual.fadeOut(0.1);
+    gesto.reset().setEffectiveWeight(1).fadeIn(0.1).play();
+    this.actual = gesto;
+    this.ocupado = segundos;
   }
 
   // ¡BUM! Cae al suelo una vez y se queda así
@@ -86,6 +97,7 @@ export class Personaje {
 
   // Avanza la animación el tiempo que ha pasado
   actualizar(dt: number): void {
+    this.ocupado = Math.max(0, this.ocupado - dt);
     this.mezclador.update(dt);
   }
 }

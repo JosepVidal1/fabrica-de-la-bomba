@@ -24,6 +24,12 @@ export class Jugador {
     return this.personaje.cuerpo.position;
   }
 
+  // Hacia dónde mira (el robot gira hacia donde corre)
+  get mirando(): THREE.Vector3 {
+    const giro = this.personaje.cuerpo.rotation.y;
+    return new THREE.Vector3(Math.sin(giro), 0, Math.cos(giro));
+  }
+
   // Un paso de lógica: moverse (si sigue vivo) y animarse
   paso(entrada: Entrada, dt: number, rapidezMaxima: number): void {
     if (this.vivo) {
