@@ -10,6 +10,7 @@ export function crearEscenario(escena: THREE.Scene): void {
   torre.position.y = 1.5; // la mitad de su altura: así se apoya en el suelo
   torre.castShadow = true;
   torre.receiveShadow = true;
+  torre.userData.colision = true; // choca: no se puede atravesar
   escena.add(torre);
 
   // Las 2 rampas: tablas inclinadas que suben del suelo a lo alto de la torre
@@ -29,6 +30,7 @@ export function crearEscenario(escena: THREE.Scene): void {
     rampa.rotation.z = -lado * inclinacion; // inclinada hacia la torre
     rampa.castShadow = true;
     rampa.receiveShadow = true;
+    rampa.userData.colision = true; // choca: se puede subir andando
     escena.add(rampa);
   }
 }

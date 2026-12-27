@@ -9,7 +9,7 @@ export function crearEscena() {
   renderer.shadowMap.enabled = true; // activar las sombras
   document.body.appendChild(renderer.domElement);
 
-  // 2. La escena: el contenedor de todo lo que se dibuja (el fondo lo pone cielo.ts)
+  // 2. La escena: el contenedor de todo lo que se dibuja
   const escena = new THREE.Scene();
 
   // 3. La cámara: mira desde arriba e inclinada, como a un tablero
@@ -39,6 +39,7 @@ export function crearEscena() {
   );
   suelo.rotation.x = -Math.PI / 2; // el círculo nace de pie: lo tumbamos
   suelo.receiveShadow = true;
+  suelo.userData.colision = true; // la física lo convierte en suelo sólido
   escena.add(suelo);
 
   // 7. La rejilla redonda: un anillo cada metro, para ver las distancias
