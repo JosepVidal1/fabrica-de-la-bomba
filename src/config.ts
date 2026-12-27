@@ -21,3 +21,10 @@ export const CAMARA_DESPLAZAMIENTO = new Vector3(0, 14, 10); // arriba y detrás
 export const CAMARA_SUAVIDAD = 3; // cuanto mayor, menos retardo
 export const CAMARA_ADELANTO = 0.3; // segundos: mira hacia donde VAS a estar
 export const CAMARA_SUAVIDAD_ADELANTO = 1.5; // el adelanto cambia despacio: sin tirones
+
+// ── Las físicas ──────────────────────────────────────────
+export const RADIO_CAPSULA = 0.4; // m: lo ancho del robot para chocar
+export const ALTURA_ESCALON = 0.35; // m: sube solo escalones más bajos que esto
+export const PENDIENTE_MAXIMA = 45; // grados: las rampas (25°) se suben; una pared, no
+export const ALTURA_CAIDA = -12; // m: si cae por debajo, vuelve a aparecer
+export const PUNTO_REAPARICION = new Vector3(0, 6, 0); // encima de la torre: cae sobre ella
