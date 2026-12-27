@@ -9,21 +9,22 @@ import { crearPanel } from "./ui/panel";
 import { cargarModelo } from "./jugador/personaje";
 import { leerEntrada } from "./nucleo/entrada";
 import { CamaraSeguimiento } from "./mundo/camara";
-import { ALTURA_TRAMPOLIN, COLOR_JUGADOR, DISTANCIA_PASE } from "./config";
+import { ALTURA_TRAMPOLIN, COLOR_JUGADOR, DISTANCIA_PASE, RADIO_ATRAPAR } from "./config";
 import { crearMundoFisico } from "./fisica/mundo";
 import { crearTrampolines } from "./mundo/trampolin";
 import { Jugador } from "./jugador/jugador";
 import { pensarBot } from "./jugador/bot";
 import { Partida } from "./reglas/partida";
+import { Bomba } from "./jugador/bomba";
 
 const PASO = 1 / 60; // la lógica avanza 60 veces por segundo
 
-const { renderer, escena, camara, cubo } = crearEscena();
+const { renderer, escena, camara } = crearEscena();
 crearCielo(escena);
 crearEscenario(escena); // la torre y las rampas
 crearCajas(escena); // las cajas de petardos
 const trampolines = crearTrampolines(escena); // los 2 amarillos: no chocan, te lanzan
-cubo.scale.setScalar(0.35); // el cubo naranja hace de bomba provisional (paso 6: la de verdad)
+const bomba = new Bomba(escena); // 💣
 const contarImagen = crearPanel(renderer);
 const mundo = await crearMundoFisico(escena); // lo que choca: suelo, torre, rampas y cajas
 
@@ -43,10 +44,14 @@ iniciarBucle(
   PASO,
   // La lógica: mover las cosas UN paso
   (dt) => {
-    // 1. Cada uno decide y se mueve; el de la bomba, con prisa
+    // 1. Cada uno decide y se mueve; el de la bomba, con prisa… y si pulsa acción, ¡la lanza!
     for (const j of jugadores) {
       const entrada = j === tu ? leerEntrada() : pensarBot(j, jugadores, partida);
       j.paso(entrada, dt, partida.velocidad(j.nombre));
+      if (entrada.accion && j.vivo && j.nombre === partida.portador && !bomba.volando) {
+        bomba.lanzar(j.posicion, j.mirando);
+        j.personaje.gesto("Punch", 0.4); // el gesto de lanzar
+      }
     }
     mundo.step(); // la física avanza un paso
 
@@ -61,11 +66,19 @@ iniciarBucle(
       trampolin.actualizar(dt);
     }
 
-    // 3. Pases tocando: el de la bomba, contra cualquiera que esté a menos de 1,2 m
+    // 3. Pases: tocando (si la bomba no vuela) o si la bomba en el aire le da a alguien
     const portador = jugadores.find((j) => j.nombre === partida.portador);
     for (const otro of jugadores) {
-      if (portador && otro !== portador && portador.posicion.distanceTo(otro.posicion) < DISTANCIA_PASE) {
+      if (!portador || otro === portador) continue;
+      if (!bomba.volando && portador.posicion.distanceTo(otro.posicion) < DISTANCIA_PASE) {
         partida.pasar(portador.nombre, otro.nombre); // las reglas deciden si vale
+      }
+      // ¿La bomba atraviesa su "columna"? Cerca de lado, y entre sus pies y un poco más arriba de la cabeza
+      const b = bomba.posicion, o = otro.posicion;
+      const deLado = Math.hypot(b.x - o.x, b.z - o.z);
+      const aSuAltura = b.y > o.y && b.y < o.y + 2.3;
+      if (bomba.volando && deLado < RADIO_ATRAPAR && aSuAltura) {
+        if (partida.pasar(portador.nombre, otro.nombre)) bomba.parar(); // ¡le ha dado!
       }
     }
 
@@ -77,11 +90,10 @@ iniciarBucle(
       if (partida.ganador) console.log("🏆 Gana", partida.ganador);
     }
 
-    // 5. La bomba provisional flota y gira sobre la cabeza de quien la lleva
+    // 5. La bomba: sobre la cabeza de quien la lleva, o volando. Si cae sin dar a nadie, vuelve
     const lleva = jugadores.find((j) => j.nombre === partida.portador);
-    cubo.visible = lleva !== undefined;
-    if (lleva) cubo.position.copy(lleva.posicion).setY(lleva.posicion.y + 2.2);
-    cubo.rotation.y += 3 * dt;
+    if (!lleva) bomba.parar(); // explotó en el aire: se acaba el vuelo
+    bomba.actualizar(dt, lleva?.posicion ?? null, partida.mecha);
 
     seguimiento.seguir(tu.personaje.cuerpo, tu.control.velocidad, dt); // la cámara va detrás, con retardo
   },

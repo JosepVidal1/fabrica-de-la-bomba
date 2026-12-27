@@ -47,16 +47,7 @@ export function crearEscena() {
   rejilla.position.y = 0.01; // un pelín por encima del suelo para que no parpadee
   escena.add(rejilla);
 
-  // 8. El cubo amarillo: flota un poco para que se vea su sombra
-  const cubo = new THREE.Mesh(
-    new THREE.BoxGeometry(1.5, 1.5, 1.5), // ancho, alto y fondo, en metros
-    new THREE.MeshStandardMaterial({ color: 0xffb020, roughness: 0.5 }),
-  );
-  cubo.position.y = 1.5; // 1,5 m por encima del suelo
-  cubo.castShadow = true; // el cubo PROYECTA sombra sobre el suelo
-  escena.add(cubo);
-
-  // 9. Si cambia el tamaño de la ventana, la imagen no se deforma
+  // 8. Si cambia el tamaño de la ventana, la imagen no se deforma
   window.addEventListener("resize", () => {
     camara.aspect = window.innerWidth / window.innerHeight;
     camara.updateProjectionMatrix();
@@ -64,5 +55,5 @@ export function crearEscena() {
     renderer.render(escena, camara);
   });
 
-  return { renderer, escena, camara, cubo };
+  return { renderer, escena, camara };
 }
