@@ -44,3 +44,8 @@ export const MECHA_MAXIMA_MUCHOS = 18; // …y 18 s
 export const SIN_DEVOLVER = 2; // s: no puedes devolverla a quien te la pasó
 export const PRISA = 0.05; // con la bomba, +5 % de velocidad cada segundo…
 export const VELOCIDAD_MAXIMA = 9; // …hasta 9 m/s
+
+// ── Los rivales ──────────────────────────────────────────
+export const DISTANCIA_PASE = 1.2; // m: a menos de esto, tocas a otro y le pasas la bomba
+export const DISTANCIA_PELIGRO = 8; // m: un bot huye si el de la bomba está más cerca que esto
+export const RADIO_SEGURO = 10.5; // m: más allá, el bot vuelve hacia el centro para no caerse
