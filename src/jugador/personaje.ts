@@ -14,6 +14,7 @@ export class Personaje {
   private mezclador: THREE.AnimationMixer;
   private acciones = new Map<string, THREE.AnimationAction>(); // nombre → animación
   private actual: THREE.AnimationAction; // la que suena ahora
+  private muerto = false; // si ha explotado, ya no cambia de animación
 
   constructor(modelo: GLTF, color: THREE.ColorRepresentation) {
     this.cuerpo = SkeletonUtils.clone(modelo.scene); // copia con huesos propios
@@ -57,6 +58,7 @@ export class Personaje {
 
   // La animación la decide el ESTADO (rapidez y suelo), no las teclas
   animar(rapidez: number, enSuelo: boolean): void {
+    if (this.muerto) return;
     let nombre = "Idle";
     if (!enSuelo) nombre = "Jump";
     else if (rapidez > RAPIDEZ_CORRER) nombre = "Running";
@@ -69,6 +71,17 @@ export class Personaje {
     this.actual.fadeOut(FUNDIDO);
     siguiente.reset().setEffectiveWeight(1).fadeIn(FUNDIDO).play();
     this.actual = siguiente;
+  }
+
+  // ¡BUM! Cae al suelo una vez y se queda así
+  morir(): void {
+    this.muerto = true;
+    const muerte = this.accion("Death");
+    muerte.setLoop(THREE.LoopOnce, 1);
+    muerte.clampWhenFinished = true;
+    this.actual.fadeOut(0.1);
+    muerte.reset().fadeIn(0.1).play();
+    this.actual = muerte;
   }
 
   // Avanza la animación el tiempo que ha pasado

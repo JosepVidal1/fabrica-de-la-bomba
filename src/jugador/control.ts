@@ -33,17 +33,23 @@ export class Control {
     this.controlador.setMaxSlopeClimbAngle(THREE.MathUtils.degToRad(PENDIENTE_MAXIMA));
   }
 
+  // Deja de chocar (al explotar)
+  desactivar(): void {
+    this.capsula.setEnabled(false);
+  }
+
   // Un empujón hacia arriba desde fuera (un trampolín): lo justo para subir "altura" metros
   lanzar(altura: number): void {
     this.impulso.y = Math.sqrt(2 * GRAVEDAD * altura);
     this.enSuelo = false;
   }
 
-  paso(entrada: Entrada, dt: number): void {
+  // "rapidezMaxima": normalmente 6 m/s; con la bomba, más (la prisa)
+  paso(entrada: Entrada, dt: number, rapidezMaxima = VELOCIDAD): void {
     // 1. Lo que quiere: en diagonal NO corre más (largo máximo 1)
     const deseada = new THREE.Vector3(entrada.x, 0, entrada.z);
     if (deseada.length() > 1) deseada.normalize();
-    deseada.multiplyScalar(VELOCIDAD);
+    deseada.multiplyScalar(rapidezMaxima);
 
     // 2. Aceleración: la velocidad se acerca a la deseada, sin saltos bruscos
     const cambio = deseada.sub(this.impulso).setY(0);
